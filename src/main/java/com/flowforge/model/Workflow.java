@@ -1,25 +1,37 @@
 package com.flowforge.model;
 
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
 import java.util.List;
 
+@Data
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "workflows")
 public class Workflow extends BaseEntity {
 
+    @Column(nullable = false)
     private String name;
+    
     private String description;
+    
     private boolean isActive;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @OneToOne(mappedBy = "workflow", cascade = CascadeType.ALL)
-    private Trigger trigger;
+    @OneToMany(mappedBy = "workflow", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OrderBy("position ASC")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Step> steps;
 
-    @OneToMany(mappedBy = "workflow", cascade = CascadeType.ALL)
-    private List<Action> actions;
-
-    // getters + setters
+    @OneToMany(mappedBy = "workflow", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private List<Execution> executions;
 }

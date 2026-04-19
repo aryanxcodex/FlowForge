@@ -1,20 +1,15 @@
 package com.flowforge.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+@Data
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Table(name = "actions")
-public class Action extends BaseEntity {
-
-    private String type;
-    private int actionOrder;
-
-    @Column(columnDefinition = "TEXT")
-    private String configJson;
-
-    @ManyToOne
-    @JoinColumn(name = "workflow_id")
-    private Workflow workflow;
-
-    // getters + setters
+public class Action extends Step {
+    // Action-specific properties can go here (if any)
+    // Most properties are now in Step.java
 }

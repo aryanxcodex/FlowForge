@@ -1,8 +1,15 @@
 package com.flowforge.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import lombok.Data;
 import java.time.LocalDateTime;
 
+@Data
 @MappedSuperclass
 public abstract class BaseEntity {
 
@@ -23,6 +30,4 @@ public abstract class BaseEntity {
     public void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
-
-    public Long getId() { return id; }
 }
